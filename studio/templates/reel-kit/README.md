@@ -4,3 +4,4 @@ One page, many reels: all text lives in cfg.js (see examples in the 2026-11-23 w
 2. QA stills: `make.sh cfg.js work/ x stills 1.5,5,8,12,16`
 3. Full: `make.sh cfg.js work/ out.mp4` (renders, places SFX Kit CC0 sounds on every motion event, masters to about -14 LUFS, muxes)
 Easing: motionmaxxing softLand / snapSettle / crashIn / popOver; hook word animates letter tracking + font weight.
+Added 30 Nov 2026: `passport: {cover, coverSub, stamp}` = 3D passport flip hook (Three.js via M.hero3d, cover opens on a hinge to a stamped page); chat labels `qWho / badWho / goodWho`. Examples in examples-2026-11-30/.

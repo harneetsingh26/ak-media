@@ -1,0 +1,1 @@
+window.CFG = {t1:["KAHAN","PADHOGE?"], sub1:"UK, Germany ya Ireland?", sub1Acc:[1], sub2:"Vote karo, sach batao", h2:"CHUNO", h2sub:"Aapki pehli pasand?", mid:{kind:"rows", rows:[["🇬🇧","UK"],["🇩🇪","Germany"],["🇮🇪","Ireland"]]}, c1:"Reply karo STUDY", c1b:"Options hum DM mein bhejenge", c2:"STUDY", c2Size:170, pill:"REPLY: STUDY"};

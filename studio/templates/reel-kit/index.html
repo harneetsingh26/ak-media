@@ -112,16 +112,16 @@ const W = document.getElementById('world');
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 let html = '';
 /* scene 1 */
-html += `<div id="s1" class="scene"><div id="halo"></div>${C.globe ? '<canvas id="gl"></canvas>' : `<div id="floor"></div><div id="parts"></div><div id="emblem"><svg viewBox="0 0 240 240" fill="none" stroke="${GOLD}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><g id="ico">${ICONS[C.icon || 'doc']}</g></svg></div>`}
+html += `<div id="s1" class="scene"><div id="halo"></div>${(C.globe || C.passport) ? '<canvas id="gl"></canvas>' : `<div id="floor"></div><div id="parts"></div><div id="emblem"><svg viewBox="0 0 240 240" fill="none" stroke="${GOLD}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><g id="ico">${ICONS[C.icon || 'doc']}</g></svg></div>`}
   <div id="tag">${esc(C.tag)}</div><div id="h1" class="line title goldtxt">${esc(C.h1)}</div><div id="h2" class="line white">${esc(C.h2)}</div></div>`;
 /* scene 2 */
 const mid = C.mid;
 if (mid.type === 'slam') html += `<div id="s2" class="scene" style="opacity:0"><div id="big" class="line title ${mid.red ? 'redtxt' : 'goldtxt'}" style="font-size:${mid.size || 230}px">${esc(mid.big)}</div>
   <div id="s2a" class="line title white">${esc(mid.a)}</div><div id="s2b" class="line white">${esc(mid.b)}</div></div>`;
 if (mid.type === 'chat') html += `<div id="s2" class="scene" style="opacity:0">
-  <div id="q" class="bub"><div class="who">OFFICER</div><span id="qt">${esc(mid.q)}</span></div>
-  <div id="bad" class="bub"><div class="who">GALAT JAWAB</div><span id="bt">${esc(mid.bad)}</span><div class="mk">✕</div><div id="strike"></div></div>
-  <div id="good" class="bub"><div class="who">SAHI JAWAB</div><span id="gt">${esc(mid.good)}</span><div class="mk">✓</div></div></div>`;
+  <div id="q" class="bub"><div class="who">${esc(mid.qWho||'OFFICER')}</div><span id="qt">${esc(mid.q)}</span></div>
+  <div id="bad" class="bub"><div class="who">${esc(mid.badWho||'GALAT JAWAB')}</div><span id="bt">${esc(mid.bad)}</span><div class="mk">✕</div><div id="strike"></div></div>
+  <div id="good" class="bub"><div class="who">${esc(mid.goodWho||'SAHI JAWAB')}</div><span id="gt">${esc(mid.good)}</span><div class="mk">✓</div></div></div>`;
 if (mid.type === 'letter') html += `<div id="s2" class="scene" style="opacity:0"><div id="paper"><div class="ph">${esc(mid.title)}</div><div class="sub">${esc(mid.sub)}</div>
   <div class="bar" style="width:92%"></div><div class="bar" style="width:78%"></div><div class="bar" style="width:86%"></div>
   <div id="reason"><div id="hl"></div><span>${esc(mid.reason)}</span></div>
@@ -215,6 +215,58 @@ if (C.globe) {
       };
     },
   });
+} else if (C.passport) {
+  /* 3D passport flip (3dviz-pro-max object reasoning: hard-cover booklet, hinge on the spine, paper block inside) */
+  const P = C.passport;
+  const tex = (THREE, draw, w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+  M.hero3d('#gl', {
+    envMap: 'studio', toneMapping: 'neutral', exposure: 1.15,
+    key: { position: [-4, 6, 8], intensity: 2.2 }, rim: { position: [6, 3, -5], intensity: 3.2 },
+    camera: { fov: 30, position: [0, 0.6, 16], target: [0, 0.6, 0] }, objects: [],
+    build: (THREE) => {
+      const W2 = 2.2, H2 = 3.1, T = 0.06;
+      const book = new THREE.Group();
+      const coverTex = tex(THREE, (g, w, h) => {
+        const gr = g.createLinearGradient(0, 0, w, h); gr.addColorStop(0, '#16306e'); gr.addColorStop(1, '#0a1838'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+        for (let i = 0; i < 9000; i++) { g.fillStyle = `rgba(255,255,255,${Math.random() * 0.035})`; g.fillRect(Math.random() * w, Math.random() * h, 2, 2); }
+        g.strokeStyle = '#e8b84a'; g.lineWidth = 7; g.beginPath(); g.arc(w / 2, h * 0.47, 150, 0, Math.PI * 2); g.stroke();
+        g.lineWidth = 4; [[-1, 0], [1, 0]].forEach(() => {}); g.beginPath(); g.ellipse(w / 2, h * 0.47, 70, 150, 0, 0, Math.PI * 2); g.stroke();
+        g.beginPath(); g.moveTo(w / 2 - 150, h * 0.47); g.lineTo(w / 2 + 150, h * 0.47); g.moveTo(w / 2 - 130, h * 0.47 - 75); g.lineTo(w / 2 + 130, h * 0.47 - 75); g.moveTo(w / 2 - 130, h * 0.47 + 75); g.lineTo(w / 2 + 130, h * 0.47 + 75); g.stroke();
+        g.fillStyle = '#f2c14e'; g.textAlign = 'center'; g.font = '900 78px Montserrat'; g.fillText(P.cover || 'PASSPORT', w / 2, h * 0.2);
+        g.font = '700 40px Montserrat'; g.fillText(P.coverSub || 'TRAVEL DOCUMENT', w / 2, h * 0.8);
+      }, 660, 930);
+      const pageTex = tex(THREE, (g, w, h) => {
+        g.fillStyle = '#f4efe2'; g.fillRect(0, 0, w, h);
+        g.strokeStyle = 'rgba(30,60,120,.10)'; g.lineWidth = 2; for (let y = 30; y < h; y += 26) { g.beginPath(); g.moveTo(0, y); g.bezierCurveTo(w * .3, y - 12, w * .7, y + 12, w, y); g.stroke(); }
+        g.fillStyle = 'rgba(13,27,61,.18)'; [[60, 110, 380], [60, 170, 300], [60, 230, 420], [60, 650, 360], [60, 710, 260]].forEach(([x, y, l]) => g.fillRect(x, y, l, 18));
+        g.save(); g.translate(w * 0.52, h * 0.46); g.rotate(-0.22); g.strokeStyle = '#d23a30'; g.fillStyle = '#d23a30'; g.lineWidth = 9;
+        g.beginPath(); g.ellipse(0, 0, 230, 120, 0, 0, Math.PI * 2); g.stroke(); g.lineWidth = 4; g.beginPath(); g.ellipse(0, 0, 210, 100, 0, 0, Math.PI * 2); g.stroke();
+        g.font = '900 74px Montserrat'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(P.stamp || 'REFUSED', 0, 4); g.restore();
+      }, 660, 930);
+      const leather = new THREE.MeshPhysicalMaterial({ map: coverTex, roughness: 0.55, metalness: 0.05, clearcoat: 0.35, clearcoatRoughness: 0.5 });
+      const edge = new THREE.MeshStandardMaterial({ color: '#0a1838', roughness: 0.7 });
+      const paper = new THREE.MeshStandardMaterial({ map: pageTex, roughness: 0.9 });
+      const paperEdge = new THREE.MeshStandardMaterial({ color: '#e9e2d0', roughness: 0.95 });
+      // back cover + page block (right half), hinge at x = 0
+      const back = new THREE.Mesh(new THREE.BoxGeometry(W2, H2, T), [edge, edge, edge, edge, edge, edge]); back.position.set(W2 / 2, 0, -0.16); book.add(back);
+      const block = new THREE.Mesh(new THREE.BoxGeometry(W2 - 0.08, H2 - 0.1, 0.24), [paperEdge, paperEdge, paperEdge, paperEdge, paper, paperEdge]); block.position.set(W2 / 2, 0, -0.01); book.add(block);
+      // front cover on a hinge pivot
+      const hinge = new THREE.Group(); book.add(hinge);
+      const front = new THREE.Mesh(new THREE.BoxGeometry(W2, H2, T), [edge, edge, edge, edge, leather, new THREE.MeshStandardMaterial({ color: '#efe8d6', roughness: .9 })]);
+      front.position.set(W2 / 2, 0, 0.14); hinge.add(front);
+      const holder = new THREE.Group(); holder.add(book); book.position.x = -W2 / 2; holder.position.y = 1.15;
+      return { holder, hinge };
+    },
+    state: (t, o, { key }) => {
+      o.hinge.rotation.y = key(t, [[0, 0], [1.3, 0], [2.6, -2.75, 'softInOut']]);
+      return {
+        camera: { position: key(t, [[0, [0.6, 0.2, 24]], [1.1, [0, 0.6, 16], 'snapSettle'], [4, [0.3, 0.8, 14.5], 'cruise']]), target: [0, 0.6, 0], fov: 30 },
+        objects: { holder: { rotation: [key(t, [[0, 0.5], [1.2, 0.12, 'softLand'], [4, 0.05, 'cruise']]), key(t, [[0, -0.9], [1.2, -0.25, 'softLand'], [2.6, 0.55, 'softInOut'], [4, 0.42, 'cruise']]), key(t, [[0, 0.25], [1.2, 0.04, 'softLand']])] } },
+      };
+    },
+  });
+  M.mark(2, 'impact', 'passport slam'); M.mark(42, 'whoosh', 'cover opens');
 } else {
   // gold particles + perspective floor + emblem icon that draws itself
   const P = document.getElementById('parts');

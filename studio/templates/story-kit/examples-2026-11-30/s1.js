@@ -1,0 +1,1 @@
+window.CFG = {t1:["US VISA","DATE?"], sub1:"Kab ki date mili aapko?", sub1Acc:[2], sub2:"Batao, hum DM karenge", h2:"BATAO", h2sub:"Aapki date kab ki hai?", mid:{kind:"rows", rows:[["📅","2026 mein hi mil gayi"],["🗓️","2027 ki mili hai"],["⏳","Abhi apply nahi kiya"]]}, c1:"Reply karo:", c1b:"2026 / 2027 / ABHI NAHI", c2:"REPLY KARO", c2Size:120, pill:"HUM DM KARENGE"};
