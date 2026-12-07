@@ -1,0 +1,1 @@
+window.CFG = {t1:["NEXT TRIP","KAHAN?"], sub1:"Europe ya Asia?", sub1Acc:[0], sub2:"Beach ya pahad?", h2:"CHUNO", h2sub:"Aapki pasand kya hai?", mid:{kind:"rows", rows:[["🏰","Europe"],["🏯","Asia"],["🏖️","Beach"],["🏔️","Pahad"]]}, c1:"Reply karo TOUR", c1b:"Visa checklist DM mein", c2:"TOUR", c2Size:180, pill:"REPLY: TOUR"};

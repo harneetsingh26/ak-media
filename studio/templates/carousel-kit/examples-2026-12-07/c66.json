@@ -1,0 +1,8 @@
+[{"type":"cover","kicker":"US VISA · WAIT TIME","title":["KIS CITY MEIN","DATE JALDI?"],"size":130,"sub":"Number kahan dekhein, ek nazar mein. Save kar lo."},
+{"type":"stake","text":"Dost ne kaha Mumbai mein jaldi milti hai? Shayad pichle mahine.","small":"Wait time har hafte badalta hai. Isliye kisi ki sunke nahi, official tool dekh ke plan karo."},
+{"type":"flow","title":"INDIA KE 5 CENTRES","size":68,"items":[["New Delhi","US Embassy"],["Mumbai","US Consulate"],["Chennai","US Consulate"],["Hyderabad","US Consulate"],["Kolkata","US Consulate"]],"small":"Har city ka wait estimate alag hota hai. Hum inse jude nahi hain, ye sirf jaankari ke liye hai."},
+{"type":"step","n":1,"label":"STEP 1","title":"CATEGORY CHUNO","body":"Official tool mein student (F, M, J) aur visitor (B1/B2) ka wait alag dikhta hai. Sirf apni category dekho."},
+{"type":"step","n":2,"label":"STEP 2","title":"CITY CHUNO","body":"Har city ka estimate alag aata hai. Jahan aap interview de sakte ho, wo sab cities compare karo."},
+{"type":"step","n":3,"label":"STEP 3","title":"ESTIMATE, PROMISE NAHI","size":76,"body":"Ye sirf andaza hai. Asli date wahi hai jo official appointment portal pe book ho."},
+{"type":"recap","title":"YAAD RAKHO","items":["Estimate har hafte badalta hai","Sirf official US govt tool dekho","Pakki date ka wada = red flag"]},
+{"type":"cta","line":"Apni city ka plan banana hai?","key":"USA","sub":"Comment karo, hum DM karenge"}]

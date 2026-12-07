@@ -56,6 +56,7 @@ for d in "$TK"/ponytail/skills/*/;                  do link "$d" "$(basename "$d
 
 # Helper programs for learning a style from reference videos (video 4: Python, ffmpeg, yt-dlp, faster-whisper).
 # Light by default. Run with --full to also install the heavy ones (faster-whisper, earshot's CPU audio models).
+pip install -q --break-system-packages soundfile pyloudnorm scipy >/dev/null 2>&1 && echo "[ok]   soundfile + pyloudnorm (sfx_mix.py)" || echo "[FAIL] soundfile/pyloudnorm"
 pip install -q --break-system-packages yt-dlp >/dev/null 2>&1 && echo "[ok]   yt-dlp" || echo "[FAIL] yt-dlp"
 if [ "${1:-}" = "--full" ]; then
   timeout 900 pip install -q --break-system-packages faster-whisper >/dev/null 2>&1 && echo "[ok]   faster-whisper" || echo "[FAIL] faster-whisper"

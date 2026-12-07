@@ -1,0 +1,1 @@
+window.CFG = {t1:["AAPKA","US VISA?"], sub1:"Kaunsa visa plan hai?", sub1Acc:[1], sub2:"Vote karo, hum DM karenge", h2:"CHUNO", h2sub:"Aapka US visa kaunsa?", mid:{kind:"rows", rows:[["🎓","Student (F-1)"],["🧳","Tourist (B1/B2)"],["🤔","Abhi plan kar rahe"]]}, c1:"Reply karo USA", c1b:"Aapke visa type ki info DM mein", c2:"USA", c2Size:190, pill:"REPLY: USA"};

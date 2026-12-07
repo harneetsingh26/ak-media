@@ -1,0 +1,1 @@
+window.CFG = {t1:["2 SECOND","KA QUIZ"], sub1:"US visa wait kahan dekhein?", sub1Acc:[3], sub2:"Socho, phir tap karo", h2:"QUIZ", h2sub:"Sahi ya galat?", mid:{kind:"quiz", q:"US visa ka wait time official US govt tool pe hi dekhna chahiye", answer:"TRUE"}, c1:"Sahi jawab:", c1b:"Official tool hi asli source", c2:"TRUE", c2Size:170, pill:"DM KARO: USA"};
