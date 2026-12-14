@@ -1,0 +1,1 @@
+window.CFG = {t1:["2 SECOND","KA QUIZ"], sub1:"Study gap = visa reject?", sub1Acc:[1], sub2:"Socho, phir tap karo", h2:"QUIZ", h2sub:"True ya false?", mid:{kind:"quiz", q:"Study gap hai toh visa apne aap reject ho jaata hai", answer:"FALSE"}, c1:"Sahi jawab:", c1b:"Gap explain karo, proof lagao", c2:"FALSE", c2Size:170, pill:"DM KARO: STUDY"};

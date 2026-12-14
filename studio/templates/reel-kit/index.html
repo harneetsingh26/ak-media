@@ -112,7 +112,7 @@ const W = document.getElementById('world');
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 let html = '';
 /* scene 1 */
-html += `<div id="s1" class="scene"><div id="halo"></div>${(C.globe || C.passport) ? '<canvas id="gl"></canvas>' : `<div id="floor"></div><div id="parts"></div><div id="emblem"><svg viewBox="0 0 240 240" fill="none" stroke="${GOLD}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><g id="ico">${ICONS[C.icon || 'doc']}</g></svg></div>`}
+html += `<div id="s1" class="scene"><div id="halo"></div>${(C.globe || C.passport || C.calendar) ? '<canvas id="gl"></canvas>' : `<div id="floor"></div><div id="parts"></div><div id="emblem"><svg viewBox="0 0 240 240" fill="none" stroke="${GOLD}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><g id="ico">${ICONS[C.icon || 'doc']}</g></svg></div>`}
   <div id="tag">${esc(C.tag)}</div><div id="h1" class="line title goldtxt">${esc(C.h1)}</div><div id="h2" class="line white">${esc(C.h2)}</div></div>`;
 /* scene 2 */
 const mid = C.mid;
@@ -267,6 +267,57 @@ if (C.globe) {
     },
   });
   M.mark(2, 'impact', 'passport slam'); M.mark(42, 'whoosh', 'cover opens');
+} else if (C.calendar) {
+  /* 3D desk-calendar flip (added 14 Dec 2026; 3dviz-pro-max object reasoning: wire-bound pad on an easel, pages hinge on the top binding,
+     each page flips up and over with softInOut, months fly past faster and faster, the last page lands with a snapSettle) */
+  const K = C.calendar, MON = K.months, NP = MON.length, PAGES = [];
+  const tex = (THREE, draw, w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+  const pageTex = (THREE, m, i) => tex(THREE, (g, w, h) => {
+    const last = i === NP - 1;
+    g.fillStyle = '#f7f3ea'; g.fillRect(0, 0, w, h);
+    g.fillStyle = last ? '#f2c14e' : '#0d1b3d'; g.fillRect(0, 0, w, 190);
+    g.fillStyle = last ? '#0d1b3d' : '#f2c14e'; g.textAlign = 'center'; g.font = '900 112px Montserrat'; g.fillText(m[0], w / 2, 140);
+    g.fillStyle = '#5a6685'; g.font = '700 46px Montserrat'; g.fillText(m[1] || '', w / 2, 262);
+    for (let r = 0; r < 5; r++) for (let c = 0; c < 7; c++) { const x = 52 + c * 86, y = 312 + r * 104;
+      g.fillStyle = 'rgba(13,27,61,.08)'; g.fillRect(x, y, 70, 80);
+      g.fillStyle = 'rgba(13,27,61,.55)'; g.font = '600 30px Poppins'; g.fillText(String(r * 7 + c + 1).slice(0, 2), x + 35, y + 50); }
+    if (last && K.circle) { g.strokeStyle = '#d23a30'; g.lineWidth = 10; g.beginPath(); g.ellipse(w / 2, 520, 250, 120, -0.08, 0, Math.PI * 2); g.stroke();
+      g.fillStyle = '#d23a30'; g.font = '900 96px Montserrat'; g.fillText(K.circle, w / 2, 552); }
+  }, 700, 860);
+  M.hero3d('#gl', {
+    envMap: 'studio', toneMapping: 'neutral', exposure: 1.12,
+    key: { position: [-4, 6, 8], intensity: 2.2 }, rim: { position: [6, 3, -5], intensity: 3.0 },
+    camera: { fov: 30, position: [0, 1.0, 16], target: [0, 1.0, 0] }, objects: [],
+    build: (THREE) => {
+      const PW = 2.6, PH = 3.2, root = new THREE.Group();
+      const board = new THREE.Mesh(new THREE.BoxGeometry(PW + 0.2, PH + 0.25, 0.08), new THREE.MeshPhysicalMaterial({ color: '#0d1b3d', roughness: .5, clearcoat: .6 }));
+      board.position.set(0, -PH / 2, -0.06); root.add(board);
+      const edge = new THREE.MeshStandardMaterial({ color: '#e6dfcf', roughness: .95 }), back = new THREE.MeshStandardMaterial({ color: '#ece6d8', roughness: .95 });
+            for (let i = 0; i < NP; i++) {   // page 0 on top (front), last page at the back
+        const hinge = new THREE.Group(); hinge.position.z = (NP - i) * 0.012; root.add(hinge);
+        const pg = new THREE.Mesh(new THREE.BoxGeometry(PW, PH, 0.008), [edge, edge, edge, edge, new THREE.MeshStandardMaterial({ map: pageTex(THREE, MON[i], i), roughness: .85 }), back]);
+        pg.position.y = -PH / 2; hinge.add(pg); PAGES.push(hinge);
+      }
+      const ring = new THREE.MeshPhysicalMaterial({ color: GOLD, metalness: .9, roughness: .25, clearcoat: 1 });
+      for (let k = 0; k < 9; k++) { const r = new THREE.Mesh(new THREE.TorusGeometry(0.075, 0.018, 12, 32), ring); r.rotation.y = Math.PI / 2; r.position.set(-1.1 + k * 0.275, 0.02, 0.06); root.add(r); }
+      const holder = new THREE.Group(); holder.add(root); root.position.y = PH / 2 + 0.2; holder.position.y = 1.2;
+      return { holder };
+    },
+    state: (t, o, { key }) => {
+      // flips accelerate: months fly past (rule 7 timing by weight, rule 4 a small lift before each flip)
+      let s = 0.55, d = 0.42;
+      PAGES.forEach((h, i) => { if (i === NP - 1) { h.rotation.x = 0; return; }
+        h.rotation.x = key(t, [[0, 0], [s, 0], [s + 0.06, 0.06, 'softLand'], [s + d, -1.75, 'gentleIn']]); h.visible = h.rotation.x > -1.45;
+        s += d * 0.62; d = Math.max(0.22, d * 0.86); });
+      return {
+        camera: { position: key(t, [[0, [0.8, 0.6, 23]], [1.0, [0, 0.7, 15.8], 'snapSettle'], [4, [0.3, 0.75, 15.0], 'cruise']]), target: [0, 0.7, 0], fov: 30 },
+        objects: { holder: { rotation: [key(t, [[0, 0.35], [1.0, 0.1, 'softLand'], [4, 0.04, 'cruise']]), key(t, [[0, -0.7], [1.0, -0.22, 'softLand'], [4, 0.18, 'cruise']]), 0] } },
+      };
+    },
+  });
+  M.mark(2, 'impact', 'calendar slam');
+  { let s = 0.55, d = 0.42; for (let i = 0; i < NP - 1; i++) { M.mark(Math.round((s + d * 0.5) * FPS), 'click', 'page flip ' + (i + 1)); s += d * 0.62; d = Math.max(0.22, d * 0.86); } }
 } else {
   // gold particles + perspective floor + emblem icon that draws itself
   const P = document.getElementById('parts');
