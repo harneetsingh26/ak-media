@@ -1,0 +1,1 @@
+window.CFG = {t1:["MERRY","CHRISTMAS"], t1Size:145, sub1:"AK Consultancy ki taraf se", sub1Acc:[0,1], sub2:"Aapko aur aapki family ko", h2:"COUNTDOWN", h2Size:115, h2sub:"2027 aane mein", mid:{kind:"counter", n:7, label:"DIN BAAKI", small:"2027 ki trip ka visa plan shuru karo"}, c1:"Reply karo TOUR", c1b:"Visa checklist DM mein", c2:"TOUR", c2Size:180, pill:"REPLY: TOUR"};

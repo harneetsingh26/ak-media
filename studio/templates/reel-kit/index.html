@@ -106,6 +106,8 @@ const ICONS = {
   phone: '<rect x="62" y="10" width="116" height="220" rx="22"/><circle cx="120" cy="104" r="34"/><path d="M98 196h44"/>',
   doc: '<path d="M50 14h100l50 50v162H50z"/><path d="M150 14v50h50M80 110h90M80 146h90M80 182h56"/>',
   plane: '<path d="M18 132l82-18 54-80c8-12 26-8 22 8l-20 72 62 6 18-22h16l-10 44 10 44h-16l-18-22-62 6 20 72c4 16-14 20-22 8l-54-80-82-18z"/>',
+  clock: '<circle cx="120" cy="124" r="94"/><path d="M120 66v58l40 26M96 10h48"/>',
+  mic: '<rect x="84" y="14" width="72" height="128" rx="36"/><path d="M44 108c0 42 34 76 76 76s76-34 76-76M120 184v42M82 226h76"/>',
   list: '<rect x="26" y="20" width="188" height="200" rx="22"/><path d="M60 80l14 14 26-28M120 82h60M60 150l14 14 26-28M120 152h60"/>',
 };
 const W = document.getElementById('world');
@@ -156,6 +158,9 @@ window.__DUR = DUR;
 const M = Motion.film({ fps: FPS, duration: DUR, width: 1080, height: 1920, clock: 'smooth' });
 
 /* scene 1 visual */
+// photoreal Earth (NASA Blue Marble, public domain): globe:{earth:true}
+let earthReady = Promise.resolve(), earthImg = null;
+if (C.globe && C.globe.earth) { earthImg = new Image(); earthImg.src = './assets/earth-blue-marble.jpg'; earthReady = earthImg.decode(); }
 if (C.globe) {
   const DEL = [28.6, 77.2], RG = 2.05, DESTS = C.globe.routes;
   const v3 = (THREE, lat, lon, r) => { const a = lat * Math.PI / 180, b = lon * Math.PI / 180;
@@ -167,6 +172,15 @@ if (C.globe) {
     camera: { fov: 30, position: [0, -1.2, 17], target: [0, -1.2, 0] }, objects: [],
     build: (THREE) => {
       const globe = new THREE.Group(), earth = new THREE.Group(); globe.add(earth);
+      if (earthImg) {
+        const tx = new THREE.Texture(earthImg); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8; earthReady.then(() => { tx.needsUpdate = true; });
+        const ball = new THREE.Mesh(new THREE.SphereGeometry(RG, 128, 96), new THREE.MeshStandardMaterial({ map: tx, emissiveMap: tx, emissive: '#ffffff', emissiveIntensity: 0.55, roughness: 0.75, metalness: 0 }));
+        ball.rotation.y = -Math.PI / 2; earth.add(ball);
+        const air = new THREE.Mesh(new THREE.SphereGeometry(RG * 1.06, 96, 64), new THREE.ShaderMaterial({ transparent: true, side: THREE.BackSide, depthWrite: false, blending: THREE.AdditiveBlending,
+          vertexShader: 'varying vec3 n; varying vec3 v; void main(){ n=normalize(normalMatrix*normal); vec4 p=modelViewMatrix*vec4(position,1.0); v=normalize(-p.xyz); gl_Position=projectionMatrix*p; }',
+          fragmentShader: 'varying vec3 n; varying vec3 v; void main(){ float k=pow(clamp(abs(dot(n,v))*2.4,0.0,1.0),2.0); gl_FragColor=vec4(0.35,0.62,1.0,1.0)*k*0.85; }' }));
+        globe.add(air);
+      } else {
       earth.add(new THREE.Mesh(new THREE.SphereGeometry(RG * 0.985, 96, 64),
         new THREE.MeshPhysicalMaterial({ color: '#0c1f55', metalness: 0.35, roughness: 0.42, clearcoat: 0.9, clearcoatRoughness: 0.12 })));
       const Np = 2600, pos = new Float32Array(Np * 3), g = Math.PI * (3 - Math.sqrt(5));
@@ -174,6 +188,7 @@ if (C.globe) {
         pos[i*3] = Math.cos(th) * r * RG; pos[i*3+1] = y * RG; pos[i*3+2] = Math.sin(th) * r * RG; }
       const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
       earth.add(new THREE.Points(pg, new THREE.PointsMaterial({ color: '#7fa2ff', size: 4.2, sizeAttenuation: false, transparent: true, opacity: 0.75 })));
+      }
       const a = v3(THREE, DEL[0], DEL[1], 1);
       const pinMat = new THREE.MeshStandardMaterial({ color: '#ffffff', emissive: GOLD, emissiveIntensity: 1.2 });
       const pin = p => { const m = new THREE.Mesh(new THREE.SphereGeometry(0.075, 24, 16), pinMat); m.position.copy(p.clone().multiplyScalar(RG * 1.005)); earth.add(m); };
@@ -195,6 +210,7 @@ if (C.globe) {
       const fin = new THREE.Mesh(new THREE.BoxGeometry(0.014, 0.1, 0.08), new THREE.MeshStandardMaterial({ color: GOLD, metalness: .7, roughness: .3 })); fin.position.set(0, 0.06, -0.17); plane.add(fin);
       plane.scale.setScalar(1.25); earth.add(plane);
       earth.quaternion.setFromUnitVectors(midSum.normalize(), new THREE.Vector3(0, 0.32, 1).normalize());
+      if (earthImg) { globe.scale.setScalar(0.9); globe.position.y = -0.12; }
       return { globe, earth, plane };
     },
     state: (t, o, { key, THREE }) => {
@@ -261,8 +277,8 @@ if (C.globe) {
     state: (t, o, { key }) => {
       o.hinge.rotation.y = key(t, [[0, 0], [1.3, 0], [2.6, -2.75, 'softInOut']]);
       return {
-        camera: { position: key(t, [[0, [0.6, 0.2, 24]], [1.1, [0, 0.6, 16], 'snapSettle'], [4, [0.3, 0.8, 14.5], 'cruise']]), target: [0, 0.6, 0], fov: 30 },
-        objects: { holder: { rotation: [key(t, [[0, 0.5], [1.2, 0.12, 'softLand'], [4, 0.05, 'cruise']]), key(t, [[0, -0.9], [1.2, -0.25, 'softLand'], [2.6, 0.55, 'softInOut'], [4, 0.42, 'cruise']]), key(t, [[0, 0.25], [1.2, 0.04, 'softLand']])] } },
+        camera: { position: key(t, [[0, [0.6, 0.2, 24]], [1.1, [0, 0.6, 16], 'snapSettle'], [2.6, [0.1, 0.7, 17], 'softInOut'], [4, [0.3, 0.8, 16.4], 'cruise']]), target: [0, 0.6, 0], fov: 30 },
+        objects: { holder: { position: [key(t, [[0, 0], [1.3, 0], [2.6, 0.75, 'softInOut']]), 1.15, 0], rotation: [key(t, [[0, 0.5], [1.2, 0.12, 'softLand'], [4, 0.05, 'cruise']]), key(t, [[0, -0.9], [1.2, -0.25, 'softLand'], [2.6, 0.55, 'softInOut'], [4, 0.42, 'cruise']]), key(t, [[0, 0.25], [1.2, 0.04, 'softLand']])] } },
       };
     },
   });
@@ -406,7 +422,7 @@ M.enter('#addr', { at: TC + 62, frames: 12, ease: 'softLand', from: { y: 30, opa
 M.mark(TC - 50, 'riser', 'into CTA');
 
 window.render = t => window.__seek(t);
-window.__ready = Motion.loaded();
+window.__ready = Promise.all([Motion.loaded(), earthReady]);
 </script>
 </body>
 </html>

@@ -6,3 +6,4 @@ One page, many reels: all text lives in cfg.js (see examples in the 2026-11-23 w
 Easing: motionmaxxing softLand / snapSettle / crashIn / popOver; hook word animates letter tracking + font weight.
 Added 30 Nov 2026: `passport: {cover, coverSub, stamp}` = 3D passport flip hook (Three.js via M.hero3d, cover opens on a hinge to a stamped page); chat labels `qWho / badWho / goodWho`. Examples in examples-2026-11-30/.
 Added 14 Dec 2026: `calendar: {months: [[MONTH, sub], ...], circle}` = 3D desk-calendar flip hook (pages hinge on the gold wire binding and fly off one by one, faster each time; the last page is gold with a red circled word). Example examples-2026-12-14/r78.js.
+Added 21 Dec 2026: `globe: {earth: true, routes: [...]}` = photoreal Earth (NASA Blue Marble, public domain, assets/earth-blue-marble.jpg) instead of the dotted sphere; new icons `clock`, `mic`; the passport flip now stays fully in frame. Examples in examples-2026-12-21/.

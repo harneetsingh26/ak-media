@@ -1,0 +1,1 @@
+window.CFG = {t1:["INTERVIEW","KA DARR?"], t1Size:140, sub1:"Batao, hum jawab denge", sub1Acc:[2], sub2:"Sunday ke reel mein", h2:"POLL", h2sub:"US visa interview diya hai?", mid:{kind:"rows", rows:[["✅","Haan, de diya"],["⏳","Abhi nahi diya"],["😰","Darr lag raha hai"]]}, c1:"Sabse bada darr?", c1b:"Reply mein likh do", c2:"REPLY", c2Size:180, pill:"HUM JAWAB DENGE"};
