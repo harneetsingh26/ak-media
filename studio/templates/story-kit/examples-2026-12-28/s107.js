@@ -1,0 +1,1 @@
+window.CFG = {t1:["2027 KA","PLAN KYA?"], sub1:"Bahar jaane ka socha hai?", sub1Acc:[2], sub2:"Ek option chuno, reply karo", h2:"POLL", h2sub:"2027 mein kahan?", mid:{kind:"rows", rows:[["🗽","USA trip"],["🏰","Europe ghoomna"],["🌴","Dubai ya Asia"],["🎓","Padhai ke liye bahar"]]}, c1:"Reply karo apna plan", c1b:"Hum aapko guide karenge", c2:"2027", c2Size:190, pill:"REPLY KARO"};

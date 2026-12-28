@@ -297,7 +297,7 @@ if (C.globe) {
     g.fillStyle = '#5a6685'; g.font = '700 46px Montserrat'; g.fillText(m[1] || '', w / 2, 262);
     for (let r = 0; r < 5; r++) for (let c = 0; c < 7; c++) { const x = 52 + c * 86, y = 312 + r * 104;
       g.fillStyle = 'rgba(13,27,61,.08)'; g.fillRect(x, y, 70, 80);
-      g.fillStyle = 'rgba(13,27,61,.55)'; g.font = '600 30px Poppins'; g.fillText(String(r * 7 + c + 1).slice(0, 2), x + 35, y + 50); }
+      const d = r * 7 + c + 1; if (d <= 31) { g.fillStyle = 'rgba(13,27,61,.55)'; g.font = '600 30px Poppins'; g.fillText(String(d), x + 35, y + 50); } }
     if (last && K.circle) { g.strokeStyle = '#d23a30'; g.lineWidth = 10; g.beginPath(); g.ellipse(w / 2, 520, 250, 120, -0.08, 0, Math.PI * 2); g.stroke();
       g.fillStyle = '#d23a30'; g.font = '900 96px Montserrat'; g.fillText(K.circle, w / 2, 552); }
   }, 700, 860);
