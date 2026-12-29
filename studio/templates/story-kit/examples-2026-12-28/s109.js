@@ -1,0 +1,1 @@
+window.CFG = {t1:["1 SAAL KA","MASTER'S?"], t1Size:140, sub1:"Quiz time, guess karo", sub1Acc:[0,1], sub2:"Phir jawab dekho", h2:"QUIZ", h2sub:"True ya false?", mid:{kind:"quiz", q:"UK ke kai master's courses sirf 1 saal ke hote hain", answer:"TRUE"}, c1:"Sahi jawab:", c1b:"Course pe depend karta hai", c2:"TRUE", c2Size:190, pill:"DM KARO: STUDY"};
