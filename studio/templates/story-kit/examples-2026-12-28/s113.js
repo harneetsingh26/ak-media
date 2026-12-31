@@ -1,0 +1,1 @@
+window.CFG = {t1:["2027","AA RAHA HAI!"], t1Size:140, sub1:"Naye saal ka plan pakka?", sub1Acc:[3], sub2:"Travel ya padhai, visa pehle", h2:"SIRF", h2sub:"2027 aane mein", mid:{kind:"counter", n:11, label:"GHANTE BAAKI", small:"Is saal ka travel ya study plan pakka karo"}, c1:"Apna plan batao", c1b:"Hum aapko guide karenge", c2:"2027", c2Size:200, pill:"WHATSAPP KARO"};
